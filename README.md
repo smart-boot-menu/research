@@ -22,6 +22,7 @@ Modeled after dedicated research repositories (`0SFS/research`), this repository
 
 ### Hardware & Platform Studies (`hardware/`)
 
+- [HP Pavilion 16 Recovery Linux Probes (2026-11-28)](hardware/hp-pavilion-16-recovery-probes-2026-11-28.md) — NVMe dependency closure and read-only install previews, idle disk polling vs unresolved fan noise, Wi-Fi power-saving mitigation, Intel backlight probe, image-sized USB GPT validation, and measured Samsung USB link rate.
 - [Apple Silicon Architecture and M1–M5 Support](hardware/apple-silicon-m1-to-m5.md) — feature tables fetched 2026-11-26, corrected boot chain, and per-generation limits. `T8142` is not an install target.
 - [External Boot Feasibility](hardware/apple-silicon-external-boot.md) — six scenarios, split by generation, without treating QEMU or one SoC as evidence for another.
 - [GPUs, Graphics & GUI Frameworks (UEFI vs Linux)](hardware/gpu-and-graphics-acceleration.md) — Integrated/discrete GPU reality vs GUI libraries, `igpu` / `uefi-wm` verification, Slint 1.19.1 `no_std`, egui, Iced, wgpu, Vello, `embedded-graphics`, custom framebuffer rendering, Wayland/XWayland for GTK3 GParted, HiDPI, and low-RAM older laptops.

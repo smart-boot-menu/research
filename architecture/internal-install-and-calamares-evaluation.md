@@ -113,3 +113,9 @@ Filesystem tools (`resize2fs`, `ntfsresize`, `btrfs`) modify **only the filesyst
 - `efibootmgr`: https://github.com/rhboot/efibootmgr
 - `libblockdev` & `udisks2` (`storaged-project`): https://github.com/storaged-project/libblockdev and https://github.com/storaged-project/udisks
 - `systemd-repart(8)`: https://www.freedesktop.org/software/systemd/man/latest/systemd-repart.html
+
+## 6. Recovery Linux Prototype on the HP (2026-11-28)
+
+The guided installer is now implemented as a Recovery Linux screen backed by the Linux-only `sbm-live` adapter. It retains the Rust plan/execute boundary and invokes the established partition, filesystem, and UEFI tools as subprocesses; it does not bring Calamares, Qt, KDE Frameworks, or KPMcore into the recovery image. The UI supports read-only layout review, explicit selection of an existing or dedicated ESP, start/end placement in a verified free extent, and a separate reviewed **Prepare space** resize flow for supported ext4, NTFS, and Btrfs partitions. Moving a partition's start remains outside the guided flow.
+
+On the HP, the live NVMe identity and GPT digest were checked during a successful read-only preview. The preview reused the existing ESP and proposed Recovery Linux data plus a separate verity hash tree in the free tail. No disk mutation was performed. Full bare-metal apply, rollback, and cold boot without the USB remain unqualified; see the [hardware probe record](../hardware/hp-pavilion-16-recovery-probes-2026-11-28.md).
